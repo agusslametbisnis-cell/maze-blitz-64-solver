@@ -120,6 +120,10 @@ def main():
         sr, sc = divmod(start, width)
         er, ec = divmod(exit_at, width)
         manhattan = abs(sr - er) + abs(sc - ec)
+        if manhattan == 1:
+            # Start and exit are neighbours, so no search is needed.
+            append("1")
+            continue
         odd = manhattan & 1
 
         dist = 0
@@ -160,7 +164,7 @@ def main():
                 # few new cells that expanding frontiers costs more
                 # than visiting the remaining cells one by one.
                 if remaining > 4000 and visited * 10400 < 384000 + 192 * size:
-                    bits = format(unvisited, "0%db" % size).encode()
+                    bits = format(unvisited, f"0{size}b").encode()
                     if forward:
                         bits = bits[::-1]
                     vis = bytearray(b"\x01" * width
